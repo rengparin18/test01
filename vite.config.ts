@@ -5,8 +5,9 @@ import sourceIdentifierPlugin from 'vite-plugin-source-identifier'
 
 const isProd = process.env.BUILD_MODE === 'prod'
 export default defineConfig({
-  plugins: [
-    react(), 
+  plugins: [react(), 
+  build: {
+    outDir: 'dist', //
     sourceIdentifierPlugin({
       enabled: !isProd,
       attributePrefix: 'data-matrix',
